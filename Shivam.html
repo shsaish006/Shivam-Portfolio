@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivam Kumar Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --bg: #f7f8fc;
+  --bg2: #ffffff;
+  --bg3: #eef0f7;
+  --card: #ffffff;
+  --card2: #f4f5fb;
+  --border: #e2e4f0;
+  --border2: #c8cbdf;
+  --cyan: #4f46e5;
+  --cyan2: #4338ca;
+  --blue: #6366f1;
+  --purple: #7c3aed;
+  --green: #059669;
+  --text: #111827;
+  --text2: #374151;
+  --text3: #6b7280;
+  --glow: rgba(79,70,229,0.08);
+  --glow2: rgba(99,102,241,0.06);
+  --neon-ring: rgba(79,70,229,0.6);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Space Grotesk',sans-serif;background:#f7f8fc;color:var(--text);overflow-x:hidden;min-height:100vh;}
+
+/* ISOMETRIC CANVAS BACKGROUND */
+#isoCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* GLOWS */
+.bg-glow1{position:fixed;top:-150px;right:-150px;width:700px;height:700px;background:radial-gradient(circle,rgba(79,70,229,0.06) 0%,transparent 65%);pointer-events:none;z-index:0;}
+.bg-glow2{position:fixed;bottom:-150px;left:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,0.05) 0%,transparent 65%);pointer-events:none;z-index:0;}
+.bg-glow3{display:none;}
+
+/* FLOATING CODE PARTICLES */
+.particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.particle{display:none;}
+@keyframes float{0%{transform:translateY(100vh) rotate(0deg);opacity:0;}10%{opacity:1;}90%{opacity:0.5;}100%{transform:translateY(-100px) rotate(360deg);opacity:0;}}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:256px;
+  background:rgba(8,13,26,0.95);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;padding:28px 20px;
+  z-index:100;overflow-y:auto;
+  backdrop-filter:blur(20px);
+}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+.sidebar-brand{display:flex;align-items:center;gap:10px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.brand-icon{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:'Fira Code',monospace;font-size:13px;font-weight:600;color:#000;
+  box-shadow:0 0 16px rgba(0,212,255,0.3);
+}
+.brand-name{font-size:13px;font-weight:600;color:var(--text);letter-spacing:0.02em;}
+.brand-sub{font-family:'Fira Code',monospace;font-size:10px;color:var(--cyan);letter-spacing:0.05em;margin-top:1px;}
+
+.online-dot{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--green);margin-bottom:24px;}
+.online-dot::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 6px var(--green);animation:pulse-dot 2s infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+.nav-label{font-family:'Fira Code',monospace;font-size:9px;letter-spacing:0.15em;color:var(--text3);text-transform:uppercase;margin-bottom:8px;padding-left:8px;}
+.nav-list{list-style:none;margin-bottom:24px;}
+.nav-list li{margin-bottom:2px;}
+.nav-list a{
+  display:flex;align-items:center;gap:10px;padding:8px 12px;
+  border-radius:7px;text-decoration:none;color:var(--text2);font-size:13px;font-weight:400;
+  transition:all 0.2s;border:1px solid transparent;
+  position:relative;overflow:hidden;
+}
+.nav-list a::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:#4f46e5;transform:scaleY(0);transition:transform 0.2s;border-radius:0 2px 2px 0;}
+.nav-list a:hover{color:#4f46e5;background:rgba(79,70,229,0.06);border-color:rgba(79,70,229,0.12);}
+.nav-list a:hover::before{transform:scaleY(1);}
+.nav-list a .ni{font-size:13px;width:16px;text-align:center;}
+
+.sidebar-social{margin-top:auto;padding-top:20px;border-top:1px solid var(--border);}
+.social-links{display:flex;gap:8px;}
+.social-link{
+  width:34px;height:34px;border-radius:7px;border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text2);text-decoration:none;font-size:14px;
+  transition:all 0.2s;
+}
+.social-link:hover{color:var(--cyan);border-color:var(--cyan);background:rgba(0,212,255,0.08);box-shadow:0 0 12px rgba(0,212,255,0.2);}
+
+/* MAIN */
+.main{margin-left:256px;padding:0 0 100px;max-width:none;position:relative;z-index:1;}
+.section{padding:0 72px;margin-bottom:96px;}
+
+/* FULLSCREEN HERO */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:80px;
+  padding:0;
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+  background:#fff;
+}
+/* neon ring behind photo */
+.hero-ring-wrap{
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:420px;height:220px;
+  z-index:1;pointer-events:none;
+}
+.hero-ring-svg{width:100%;height:100%;}
+
+/* left name block */
+.hero-name-left{
+  position:absolute;left:40px;top:50%;transform:translateY(-50%);
+  z-index:4;text-align:left;
+}
+.hero-greeting{font-family:'Fira Code',monospace;font-size:13px;color:#4f46e5;letter-spacing:0.12em;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.hero-greeting::before{content:'';width:20px;height:1px;background:var(--cyan);}
+.hero-name-big{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(36px,4vw,54px);font-weight:700;
+  line-height:1.05;letter-spacing:-0.02em;
+  color:var(--text);
+}
+.hero-name-big em{display:block;font-style:normal;color:var(--text2);font-size:0.62em;font-weight:300;}
+
+/* right role block */
+.hero-role-right{
+  position:absolute;right:40px;top:50%;transform:translateY(-50%);
+  z-index:4;text-align:right;
+  max-width:260px;
+}
+.hero-role-label{font-family:'Fira Code',monospace;font-size:11px;color:var(--text3);letter-spacing:0.12em;margin-bottom:8px;}
+.hero-typed-big{
+  font-size:clamp(22px,2.5vw,32px);font-weight:700;
+  line-height:1.2;color:var(--text);
+}
+.hero-typed-big span{
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* center photo area */
+.hero-center{
+  position:relative;z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:0;
+}
+.hero-photo-glow{
+  position:absolute;inset:-40px;
+  background:radial-gradient(circle,rgba(79,70,229,0.1) 0%,transparent 65%);
+  border-radius:50%;pointer-events:none;z-index:0;
+  animation:pulse-glow 3s ease-in-out infinite;
+}
+@keyframes pulse-glow{0%,100%{opacity:0.7;transform:scale(1);}50%{opacity:1;transform:scale(1.08);}}
+.hero-avatar{
+  width:220px;height:220px;border-radius:50%;
+  object-fit:cover;position:relative;z-index:2;
+  border:3px solid rgba(224,64,251,0.4);
+  box-shadow:0 0 40px rgba(224,64,251,0.25),0 0 80px rgba(224,64,251,0.1);
+}
+.hero-avatar-ring-anim{
+  position:absolute;inset:-8px;border-radius:50%;
+  border:2px solid transparent;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed,#6366f1) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:destination-out;mask-composite:exclude;
+  animation:spin-slow 6s linear infinite;z-index:1;
+}
+@keyframes spin-slow{to{transform:rotate(360deg);}}
+
+/* bottom bar */
+.hero-bottom{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  z-index:5;display:flex;flex-direction:column;align-items:center;gap:20px;
+  width:100%;padding:0 20px;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.cp-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.hero-scroll{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-family:'Fira Code',monospace;font-size:10px;color:#6b7280;letter-spacing:0.1em;
+  animation:bounce-scroll 2s ease-in-out infinite;
+}
+@keyframes bounce-scroll{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
+
+/* BUTTONS & CP CHIPS */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 22px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:#fff;font-weight:600;font-size:13px;
+  border-radius:8px;text-decoration:none;
+  transition:all 0.2s;box-shadow:0 4px 20px rgba(79,70,229,0.3);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(79,70,229,0.45);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 22px;
+  border:1px solid var(--border2);color:var(--text);font-size:13px;font-weight:500;
+  border-radius:8px;text-decoration:none;
+  transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(224,64,251,0.07);}
+.cp-chip{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 14px;
+  border:1px solid var(--border2);border-radius:100px;
+  font-family:'Fira Code',monospace;font-size:11px;color:var(--text2);
+  text-decoration:none;transition:all 0.2s;background:var(--card);
+}
+.cp-chip:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(224,64,251,0.2);}
+@keyframes blink{0%,50%{opacity:1;}51%,100%{opacity:0;}}
+.sec-header{display:flex;align-items:center;gap:16px;margin-bottom:40px;}
+.sec-eyebrow{font-family:'Fira Code',monospace;font-size:11px;color:var(--cyan);letter-spacing:0.1em;}
+.sec-title{font-size:28px;font-weight:700;letter-spacing:-0.01em;}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+
+/* SKILLS */
+.skills-wrap{display:flex;flex-direction:column;gap:0;}
+.skill-row{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:start;padding:18px 0;border-bottom:1px solid var(--border);}
+.skill-cat{font-family:'Fira Code',monospace;font-size:11px;color:var(--text3);letter-spacing:0.05em;padding-top:4px;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.skill-tag{
+  display:inline-flex;align-items:center;gap:7px;padding:5px 13px;
+  border:1px solid var(--border2);border-radius:6px;font-size:12.5px;
+  background:var(--card);color:var(--text2);
+  transition:all 0.2s;cursor:default;
+}
+.skill-tag:hover{border-color:var(--cyan);color:var(--text);background:rgba(224,64,251,0.06);}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.proj-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:24px;transition:all 0.25s;position:relative;overflow:hidden;
+}
+.proj-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.proj-card:hover{border-color:var(--border2);box-shadow:0 12px 48px rgba(0,0,0,0.4),0 0 24px rgba(224,64,251,0.08);transform:translateY(-2px);}
+.proj-card:hover::before{transform:scaleX(1);}
+.proj-tag{font-family:'Fira Code',monospace;font-size:9px;color:var(--cyan);letter-spacing:0.12em;margin-bottom:10px;opacity:0.8;}
+.proj-title{font-size:17px;font-weight:700;margin-bottom:8px;color:var(--text);}
+.proj-desc{font-size:13px;line-height:1.65;color:var(--text2);margin-bottom:14px;}
+.proj-bullets{list-style:none;margin-bottom:14px;}
+.proj-bullets li{font-size:12px;color:var(--text3);padding-left:16px;position:relative;margin-bottom:4px;line-height:1.55;}
+.proj-bullets li::before{content:'▸';position:absolute;left:0;color:var(--cyan);font-size:10px;}
+.tech-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.tech-b{font-family:'Fira Code',monospace;font-size:10px;padding:3px 8px;border:1px solid var(--border2);border-radius:4px;color:var(--text3);background:var(--bg3);}
+.proj-links{display:flex;gap:10px;}
+.proj-link{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;
+  color:var(--text2);text-decoration:none;padding:5px 12px;
+  border:1px solid var(--border2);border-radius:6px;transition:all 0.2s;
+}
+.proj-link:hover{color:var(--cyan);border-color:var(--cyan);background:rgba(224,64,251,0.07);}
+
+/* DEEP DIVES */
+.dives-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.dive-card{
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:18px;transition:all 0.2s;cursor:pointer;position:relative;overflow:hidden;
+}
+.dive-card:hover{border-color:var(--border2);box-shadow:0 8px 32px rgba(0,0,0,0.3),0 0 16px rgba(224,64,251,0.1);transform:translateY(-2px);}
+.dive-icon{font-size:22px;margin-bottom:10px;}
+.dive-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.dive-sub{font-size:11px;color:var(--text3);line-height:1.5;}
+.dive-arrow{position:absolute;top:16px;right:16px;font-size:12px;color:var(--text3);transition:all 0.2s;}
+.dive-card:hover .dive-arrow{color:var(--cyan);transform:translate(2px,-2px);}
+
+/* ARTICLE MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(15,15,30,0.7);z-index:1000;backdrop-filter:blur(8px);
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:40px 20px;overflow-y:auto;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.modal-overlay.active{opacity:1;pointer-events:all;}
+.modal-box{
+  background:var(--bg2);border:1px solid var(--border2);border-radius:16px;
+  max-width:780px;width:100%;padding:48px;position:relative;
+  margin:auto;
+  transform:translateY(20px);transition:transform 0.3s;
+  box-shadow:0 40px 80px rgba(0,0,0,0.6),0 0 60px rgba(224,64,251,0.08);
+}
+.modal-overlay.active .modal-box{transform:translateY(0);}
+.modal-close{
+  position:absolute;top:20px;right:20px;width:32px;height:32px;
+  border-radius:6px;border:1px solid var(--border2);background:transparent;
+  color:var(--text2);cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+}
+.modal-close:hover{color:var(--text);border-color:var(--text2);}
+.modal-tag{font-family:'Fira Code',monospace;font-size:11px;color:var(--cyan);letter-spacing:0.1em;margin-bottom:14px;}
+.modal-title{font-size:28px;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px;}
+.modal-sub{font-size:14px;color:var(--text2);margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border);}
+.modal-body{font-size:14.5px;line-height:1.85;color:var(--text2);}
+.modal-body h3{font-size:16px;font-weight:600;color:var(--text);margin:28px 0 10px;}
+.modal-body p{margin-bottom:16px;}
+.modal-body ul{margin-left:20px;margin-bottom:16px;}
+.modal-body li{margin-bottom:6px;}
+.modal-body code{font-family:'Fira Code',monospace;font-size:12.5px;background:var(--bg3);padding:2px 7px;border-radius:4px;color:var(--cyan);}
+.modal-body .highlight{background:var(--card);border-left:3px solid var(--cyan);padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;font-style:italic;color:var(--text);background:rgba(224,64,251,0.05);}
+
+/* CERTS */
+.certs-carousel{position:relative;overflow:hidden;}
+.certs-track{display:flex;gap:20px;flex-wrap:wrap;}
+.cert-card{
+  flex:0 0 calc(33.33% - 14px);
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  overflow:hidden;text-decoration:none;color:var(--text);
+  transition:all 0.25s;
+}
+.cert-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,0,0,0.4);}
+.cert-thumbnail{
+  width:100%;height:90px;
+  background:linear-gradient(135deg,var(--bg3),var(--card2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.cert-thumbnail::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(59,130,246,0.08));
+}
+.cert-info{padding:14px 16px;}
+.cert-name{font-size:13px;font-weight:600;line-height:1.35;margin-bottom:4px;}
+.cert-issuer{font-family:'Fira Code',monospace;font-size:10px;color:var(--cyan);display:flex;align-items:center;gap:5px;}
+.cert-view{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:11px;color:var(--text3);transition:color 0.2s;}
+.cert-card:hover .cert-view{color:var(--cyan);}
+
+/* TRAINING */
+.training-box{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;padding:32px;
+  position:relative;overflow:hidden;
+}
+.training-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#4f46e5,#7c3aed,#6366f1);}
+.training-title{font-size:18px;font-weight:700;margin-bottom:6px;}
+.training-org{font-family:'Fira Code',monospace;font-size:11px;color:var(--cyan);margin-bottom:20px;}
+.training-box ul{list-style:none;}
+.training-box ul li{font-size:14px;color:var(--text2);padding-left:18px;position:relative;margin-bottom:8px;line-height:1.65;}
+.training-box ul li::before{content:'▸';position:absolute;left:0;color:var(--cyan);font-size:11px;top:1px;}
+
+/* ACHIEVEMENTS */
+.ach-list{display:flex;flex-direction:column;gap:12px;}
+.ach-item{
+  display:flex;align-items:center;gap:18px;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:18px 22px;
+}
+.ach-icon{font-size:24px;flex-shrink:0;}
+.ach-text{font-size:14px;line-height:1.65;color:var(--text2);}
+.ach-text strong{color:var(--text);}
+
+/* CODING PROFILES */
+.solved-bar{
+  background:linear-gradient(135deg,var(--card),var(--card2));
+  border:1px solid var(--border2);border-radius:12px;padding:20px 24px;
+  display:flex;align-items:center;gap:20px;margin-bottom:16px;
+  position:relative;overflow:hidden;
+}
+.solved-bar::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,0.04),transparent);}
+.solved-num{font-family:'Fira Code',monospace;font-size:36px;font-weight:600;color:var(--cyan);text-shadow:0 0 24px rgba(224,64,251,0.5);}
+.solved-txt{font-size:14px;color:var(--text2);}
+.solved-txt a{color:var(--cyan);text-decoration:none;font-size:12px;}
+.profiles-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.prof-card{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:16px 18px;text-decoration:none;color:var(--text);
+  transition:all 0.2s;
+}
+.prof-card:hover{border-color:var(--border2);box-shadow:0 6px 24px rgba(0,0,0,0.3);transform:translateY(-1px);}
+.prof-icon{font-size:22px;flex-shrink:0;}
+.prof-platform{font-size:14px;font-weight:600;}
+.prof-detail{font-size:11.5px;color:var(--text3);margin-top:2px;}
+.prof-badge{
+  margin-left:auto;font-family:'Fira Code',monospace;font-size:12px;font-weight:600;
+  color:var(--cyan);background:rgba(224,64,251,0.1);
+  border:1px solid rgba(224,64,251,0.25);padding:4px 10px;border-radius:20px;
+}
+
+/* EDUCATION */
+.edu-box{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:28px 30px;display:flex;gap:22px;align-items:flex-start;
+}
+.edu-icon{font-size:32px;flex-shrink:0;}
+.edu-inst{font-size:18px;font-weight:700;margin-bottom:4px;}
+.edu-degree{font-size:14px;color:var(--text2);margin-bottom:4px;}
+.edu-loc{font-size:12px;color:var(--text3);margin-bottom:12px;}
+.edu-chips{display:flex;gap:10px;flex-wrap:wrap;}
+.edu-chip{font-family:'Fira Code',monospace;font-size:11px;padding:4px 12px;border:1px solid var(--border2);border-radius:5px;background:var(--bg3);color:var(--text2);}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.contact-left{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;}
+.contact-left h3{font-size:18px;font-weight:700;margin-bottom:8px;}
+.contact-left p{font-size:13.5px;color:var(--text2);line-height:1.7;margin-bottom:24px;}
+.contact-icons{display:flex;gap:12px;}
+.contact-icon-btn{
+  width:46px;height:46px;border-radius:10px;border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text2);text-decoration:none;font-size:18px;
+  transition:all 0.2s;
+}
+.contact-icon-btn:hover{color:var(--cyan);border-color:var(--cyan);background:rgba(0,212,255,0.08);box-shadow:0 0 16px rgba(0,212,255,0.2);}
+.contact-right{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;}
+.contact-right h3{font-size:18px;font-weight:700;margin-bottom:20px;}
+.c-input{
+  width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:7px;
+  padding:10px 14px;font-family:'Space Grotesk',sans-serif;font-size:13.5px;
+  color:var(--text);outline:none;margin-bottom:12px;transition:border-color 0.2s;
+}
+.c-input:focus{border-color:var(--cyan);}
+.c-input::placeholder{color:var(--text3);}
+textarea.c-input{resize:vertical;min-height:100px;}
+.c-btn{
+  width:100%;padding:11px;background:linear-gradient(135deg,var(--cyan),var(--purple));
+  color:#fff;font-family:'Space Grotesk',sans-serif;font-size:13.5px;font-weight:600;
+  border:none;border-radius:7px;cursor:pointer;transition:all 0.2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.c-btn:hover{box-shadow:0 0 24px rgba(0,212,255,0.35);transform:translateY(-1px);}
+
+/* FOOTER */
+.footer{padding-top:40px;border-top:1px solid var(--border);text-align:center;font-family:'Fira Code',monospace;font-size:11px;color:var(--text3);}
+.footer span{color:var(--cyan);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{display:none;}
+  .main{margin-left:0;padding:32px 20px;}
+  .projects-grid,.dives-grid,.profiles-grid,.contact-grid{grid-template-columns:1fr;}
+  .hero{flex-direction:column-reverse;}
+  .cert-card{flex:0 0 calc(50% - 10px);}
+}
+
+/* AURORA BANDS */
+.aurora{display:none;}
+
+/* CONSTELLATION LINES */
+.star-constellation{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* Upgraded card glow on hover */
+.proj-card:hover{
+  border-color:#c7d2fe!important;
+  box-shadow:0 8px 32px rgba(79,70,229,0.1),0 2px 8px rgba(0,0,0,0.04)!important;
+}
+.dive-card:hover{
+  border-color:#c7d2fe!important;
+  box-shadow:0 6px 24px rgba(79,70,229,0.08)!important;
+}
+.cert-card:hover{
+  border-color:#c7d2fe!important;
+  box-shadow:0 6px 24px rgba(79,70,229,0.08)!important;
+}
+
+/* Sidebar upgrade */
+.sidebar{
+  background:rgba(255,255,255,0.97)!important;
+  border-right:1px solid #e2e4f0!important;
+  box-shadow:4px 0 24px rgba(79,70,229,0.06)!important;
+}
+.sidebar::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,transparent,rgba(79,70,229,0.15),rgba(99,102,241,0.08),transparent);
+  pointer-events:none;
+}
+
+/* Hero name glow */
+.hero-name-big{
+  text-shadow: 0 2px 8px rgba(79,70,229,0.1)!important;
+}
+
+/* Section heading glow line */
+.sec-line{
+  background:linear-gradient(90deg,rgba(79,70,229,0.25),transparent)!important;
+}
+
+/* Glowing hr separators */
+.skill-row{
+  border-bottom:1px solid rgba(192,132,252,0.08)!important;
+}
+
+/* Card inner shimmer on hover */
+.proj-card::after{
+  content:'';position:absolute;inset:0;border-radius:12px;
+  background:linear-gradient(135deg,rgba(192,132,252,0.04) 0%,transparent 60%);
+  opacity:0;transition:opacity 0.3s;pointer-events:none;
+}
+.proj-card:hover::after{opacity:1;}
+
+/* Photo ring upgrade */
+.hero-avatar{
+  box-shadow:0 0 40px rgba(79,70,229,0.15),0 4px 24px rgba(0,0,0,0.1)!important;
+}
+
+/* Neon accent on nav hover */
+.nav-list a:hover{
+  text-shadow:0 0 12px rgba(192,132,252,0.4)!important;
+}
+
+/* Solved bar glow */
+.solved-bar{
+  box-shadow:0 2px 12px rgba(79,70,229,0.08)!important;
+  border:1px solid rgba(79,70,229,0.12)!important;
+}
+
+/* Training box top line glow */
+.training-box::before{
+  box-shadow:0 0 20px rgba(192,132,252,0.3)!important;
+}
+
+/* CP chips glow */
+.cp-chip:hover{
+  box-shadow:0 0 16px rgba(192,132,252,0.25),0 0 32px rgba(124,58,237,0.1)!important;
+}
+
+/* Profile cards */
+.prof-card:hover{
+  box-shadow:0 4px 16px rgba(79,70,229,0.1)!important;
+  border-color:#c7d2fe!important;
+}
+
+/* Footer gradient text */
+.footer span{
+  background:linear-gradient(90deg,#4f46e5,#7c3aed);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#f0f0f8;}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#6366f1,#4f46e5);border-radius:2px;}
+::-webkit-scrollbar-thumb:hover{background:#4f46e5;}
+
+/* RESUME SECTION */
+.resume-section{padding:0 72px;margin-bottom:96px;}
+.resume-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+.resume-left{display:flex;flex-direction:column;gap:24px;}
+.resume-right{display:flex;flex-direction:column;gap:24px;}
+
+.res-block{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px 26px;transition:box-shadow 0.2s;}
+.res-block:hover{box-shadow:0 6px 24px rgba(79,70,229,0.08);}
+
+.res-block-title{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Fira Code',monospace;font-size:10px;letter-spacing:0.12em;
+  color:#4f46e5;text-transform:uppercase;margin-bottom:16px;
+  padding-bottom:12px;border-bottom:1px solid var(--border);
+}
+.res-block-title::before{content:'';width:16px;height:2px;background:#4f46e5;border-radius:1px;}
+
+/* Experience entry */
+.res-entry{margin-bottom:18px;}
+.res-entry:last-child{margin-bottom:0;}
+.res-entry-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;}
+.res-entry-title{font-size:14px;font-weight:700;color:#111827;}
+.res-entry-period{font-family:'Fira Code',monospace;font-size:10px;color:#6b7280;background:#f3f4f6;padding:2px 8px;border-radius:4px;white-space:nowrap;}
+.res-entry-org{font-size:12px;color:#4f46e5;font-weight:500;margin-bottom:8px;}
+.res-entry-bullets{list-style:none;padding:0;}
+.res-entry-bullets li{font-size:12.5px;color:#4b5563;padding-left:14px;position:relative;margin-bottom:4px;line-height:1.6;}
+.res-entry-bullets li::before{content:'▸';position:absolute;left:0;color:#4f46e5;font-size:10px;top:1px;}
+
+/* Skills in resume */
+.res-skills{display:flex;flex-direction:column;gap:10px;}
+.res-skill-row{display:flex;align-items:flex-start;gap:12px;}
+.res-skill-label{font-family:'Fira Code',monospace;font-size:10px;color:#6b7280;min-width:80px;padding-top:3px;}
+.res-skill-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.res-skill-tag{font-size:11px;padding:2px 9px;border:1px solid var(--border);border-radius:4px;color:#374151;background:#f9fafb;}
+
+/* Certs in resume */
+.res-cert-list{list-style:none;}
+.res-cert-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f3f4f6;font-size:13px;color:#374151;}
+.res-cert-list li:last-child{border-bottom:none;}
+.res-cert-list li a{color:#4f46e5;text-decoration:none;font-size:11px;margin-left:auto;white-space:nowrap;}
+.res-cert-list li a:hover{text-decoration:underline;}
+
+/* Achievements in resume */
+.res-ach-list{list-style:none;}
+.res-ach-list li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #f3f4f6;font-size:12.5px;color:#374151;line-height:1.55;}
+.res-ach-list li:last-child{border-bottom:none;}
+
+/* Coding profiles in resume */
+.res-cp-list{list-style:none;}
+.res-cp-item{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f3f4f6;}
+.res-cp-item:last-child{border-bottom:none;}
+.res-cp-left{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#111827;}
+.res-cp-badge{font-family:'Fira Code',monospace;font-size:11px;color:#4f46e5;font-weight:600;}
+.res-cp-sub{font-size:11px;color:#6b7280;}
+
+/* Education block */
+.res-edu{display:flex;gap:14px;align-items:flex-start;}
+.res-edu-icon{font-size:26px;flex-shrink:0;}
+.res-edu-inst{font-size:15px;font-weight:700;color:#111827;}
+.res-edu-deg{font-size:12.5px;color:#374151;margin-top:2px;}
+.res-edu-meta{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.res-edu-chip{font-family:'Fira Code',monospace;font-size:10.5px;padding:3px 9px;border:1px solid var(--border);border-radius:4px;color:#374151;background:#f9fafb;}
+
+/* Download resume button */
+.resume-dl-wrap{display:flex;justify-content:center;margin-top:32px;}
+.resume-dl{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 32px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:#fff;font-weight:600;font-size:14px;
+  border-radius:10px;text-decoration:none;
+  box-shadow:0 4px 20px rgba(79,70,229,0.25);
+  transition:all 0.2s;
+}
+.resume-dl:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(79,70,229,0.35);}
+
+</style>
+</head>
+<body>
+
+<!-- BACKGROUNDS -->
+<canvas id="isoCanvas"></canvas>
+<div class="bg-glow1"></div>
+<div class="bg-glow2"></div>
+<div class="bg-glow3"></div>
+<div class="aurora">
+  <div class="aurora-band"></div>
+  <div class="aurora-band"></div>
+  <div class="aurora-band"></div>
+</div>
+<div class="particles" id="particles"></div>
+
+<!-- DEEP DIVE MODAL -->
+<div class="modal-overlay" id="articleModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-tag" id="modalTag"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-sub" id="modalSub"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">SK</div>
+    <div>
+      <div class="brand-name">Shivam K. Singh</div>
+      <div class="brand-sub">// engineer.init()</div>
+    </div>
+  </div>
+
+  <div class="online-dot">Available for opportunities</div>
+
+  <div class="nav-label">Navigation</div>
+  <ul class="nav-list">
+    <li><a href="#about"><span class="ni">👤</span> About</a></li>
+    <li><a href="#skills"><span class="ni">⚙️</span> Skills</a></li>
+    <li><a href="#projects"><span class="ni">🗂️</span> Projects</a></li>
+    <li><a href="#deepdives"><span class="ni">📖</span> Deep Dives</a></li>
+    <li><a href="#certificates"><span class="ni">🏅</span> Certificates</a></li>
+    <li><a href="#training"><span class="ni">🎓</span> Training</a></li>
+    <li><a href="#achievements"><span class="ni">🏆</span> Achievements</a></li>
+    <li><a href="#coding"><span class="ni">💻</span> Coding Profiles</a></li>
+    <li><a href="#education"><span class="ni">🏛️</span> Education</a></li>
+    <li><a href="#resume"><span class="ni">📄</span> Resume</a></li>
+    <li><a href="#contact"><span class="ni">📬</span> Contact</a></li>
+  </ul>
+
+  <div class="sidebar-social">
+    <div class="nav-label" style="margin-bottom:10px;">Connect</div>
+    <div class="social-links">
+      <a href="https://github.com/shsaish006" target="_blank" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://linkedin.com/in/shivam-kumar-singh" target="_blank" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="/cdn-cgi/l/email-protection#0e7d6667786f634e6b766f637e626b206d6163" class="social-link" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="https://codeforces.com/profile/Shivam.jpg" target="_blank" class="social-link" title="Codeforces"><i class="fas fa-code"></i></a>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <section id="about" class="hero">
+    <div class="hero-ring-wrap">
+      <svg class="hero-ring-svg" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="neonBlur"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="neonBlur2"><feGaussianBlur stdDeviation="18" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse cx="210" cy="110" rx="190" ry="95" fill="none" stroke="rgba(79,70,229,0.15)" stroke-width="32" filter="url(#neonBlur2)"/>
+        <ellipse cx="210" cy="110" rx="190" ry="95" fill="none" stroke="rgba(99,102,241,0.5)" stroke-width="2.5" filter="url(#neonBlur)"/>
+        <ellipse cx="210" cy="110" rx="190" ry="95" fill="none" stroke="rgba(79,70,229,0.85)" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="hero-name-left">
+      <div class="hero-greeting">Hello! I'm</div>
+      <div class="hero-name-big">SHIVAM<br><em>KUMAR</em>SINGH</div>
+    </div>
+    <div class="hero-center">
+      <div class="hero-photo-glow"></div>
+      <div style="position:relative;z-index:2;">
+        <div class="hero-avatar-ring-anim"></div>
+        <img class="hero-avatar" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEP
+ERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4e
+Hh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADIAMgDASIA
+AhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQA
+AAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3
+ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWm
+p6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEA
+AwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSEx
+BhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElK
+U1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3
+uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2Oiii
+sSQooooAKKKKACiiigArwj9pnxTPGttodhLImcvK0b4yePlPPoc17leyeVaTSf3UJ/Svh3xVqlxq
+PiXUbnzXIaQ7VfnAzjH0oGZcdvcX0rRqGkkP3m3HBNbFl4Gv7qPeXC9wGzXa/D/wtFHpUdzMjB2+
+bnmu50uxhQ8gCuKti3F2ierh8CpRUpnjsXgPVGDLgZHTis7VPCmo2rKrwMPcV9HR2cO0dC2Oaq6j
+plvPFskUEVksXUT1NXgqTWh8zX+mXtgvmPG2zruAyKl0m9Mb7cMAw++p6fWver3QLOW1aFolPHIx
+1rynxh4Oewdr/TQRt5ZB/Sumji1J2loclfBOC5o6nrXwC8fm3ZPDOsTHy3bFrKzcKf7n0Pb3r3oE
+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
+k/kKKKK5puxpFH//2Q==" alt="Shivam Kumar Singh">
+      </div>
+    </div>
+    <div class="hero-role-right">
+      <div class="hero-role-label">A passionate</div>
+      <div class="hero-typed-big"><span id="typed-role">Systems</span><br>ENGINEER</div>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-btns">
+        <a href="https://github.com/shsaish006" target="_blank" class="btn-primary"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://linkedin.com/in/shivam-kumar-singh" target="_blank" class="btn-ghost"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+        <a href="mailto:shivamsai006@gmail.com" class="btn-ghost"><i class="fas fa-envelope"></i> Email Me</a>
+      </div>
+      <div class="cp-row">
+        <a href="https://codeforces.com/profile/Shivam.jpg" target="_blank" class="cp-chip">🔴 CF Expert · 1822</a>
+        <a href="https://leetcode.com/u/shivam_jpg/" target="_blank" class="cp-chip">🟡 LC Guardian · 2203</a>
+        <a href="https://www.codechef.com/users/saish007" target="_blank" class="cp-chip">⭐ CC 6★ · AIR 179</a>
+        <a href="https://www.geeksforgeeks.org/profile/shivams7gvr" target="_blank" class="cp-chip">🟢 GFG 4★ · 2234</a>
+      </div>
+      <div class="hero-scroll">
+        <span>scroll down</span>
+        <svg width="16" height="20" viewBox="0 0 16 20" fill="none"><rect x="6" y="0" width="4" height="10" rx="2" fill="rgba(200,100,255,0.5)"/><path d="M2 12 L8 18 L14 12" stroke="rgba(200,100,255,0.5)" stroke-width="1.5" fill="none"/></svg>
+      </div>
+    </div>
+  </section>
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">// tech.stack</div>
+        <div class="sec-title">Technical Skills</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-wrap">
+      <div class="skill-row">
+        <div class="skill-cat">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">⚡ C++</span>
+          <span class="skill-tag">🔵 C</span>
+          <span class="skill-tag">☕ Java</span>
+          <span class="skill-tag">🐍 Python</span>
+          <span class="skill-tag">📘 TypeScript</span>
+          <span class="skill-tag">🟨 JavaScript</span>
+          <span class="skill-tag">🔷 SQL</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Web Dev</div>
+        <div class="skill-tags">
+          <span class="skill-tag">🌐 HTML5</span>
+          <span class="skill-tag">🎨 CSS3</span>
+          <span class="skill-tag">⚛️ React.js</span>
+          <span class="skill-tag">🦁 Next.js</span>
+          <span class="skill-tag">🟢 Node.js</span>
+          <span class="skill-tag">🚂 Express.js</span>
+          <span class="skill-tag">🎛️ NestJS</span>
+          <span class="skill-tag">🌊 Tailwind</span>
+          <span class="skill-tag">🎛️ Refine</span>
+          <span class="skill-tag">📐 Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Cloud & DevOps</div>
+        <div class="skill-tags">
+          <span class="skill-tag">☁️ AWS</span>
+          <span class="skill-tag">🌤️ GCP</span>
+          <span class="skill-tag">🐳 Docker</span>
+          <span class="skill-tag">⚙️ Kubernetes</span>
+          <span class="skill-tag">🏗️ Terraform</span>
+          <span class="skill-tag">🔄 CI/CD</span>
+          <span class="skill-tag">🐧 Linux</span>
+          <span class="skill-tag">📜 Bash</span>
+          <span class="skill-tag">🔀 Git</span>
+          <span class="skill-tag">🚀 Vercel</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">🐘 PostgreSQL</span>
+          <span class="skill-tag">🍃 MongoDB</span>
+          <span class="skill-tag">🔴 Redis</span>
+          <span class="skill-tag">📨 Apache Kafka</span>
+          <span class="skill-tag">🔷 Prisma ORM</span>
+          <span class="skill-tag">💧 Drizzle ORM</span>
+          <span class="skill-tag">🔗 GraphQL</span>
+          <span class="skill-tag">🗄️ MySQL</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">📮 Postman</span>
+          <span class="skill-tag">☁️ Cloudinary</span>
+          <span class="skill-tag">🔍 Swagger</span>
+          <span class="skill-tag">🗂️ Zustand</span>
+          <span class="skill-tag">🧩 shadcn/ui</span>
+          <span class="skill-tag">📦 npm/pnpm</span>
+          <span class="skill-tag">🐙 GitHub Actions</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Core CS</div>
+        <div class="skill-tags">
+          <span class="skill-tag">🌳 DSA</span>
+          <span class="skill-tag">🗃️ DBMS</span>
+          <span class="skill-tag">🧱 OOP</span>
+          <span class="skill-tag">💾 OS</span>
+          <span class="skill-tag">🌐 Networking</span>
+          <span class="skill-tag">⚖️ System Design</span>
+          <span class="skill-tag">🔀 Distributed Systems</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">// what.i.built</div>
+        <div class="sec-title">Projects</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="projects-grid">
+
+      <div class="proj-card">
+        <div class="proj-tag">AI PLATFORM · VOICE</div>
+        <div class="proj-title">EchoPages</div>
+        <p class="proj-desc">AI-driven platform enabling real-time voice interaction with books — transforms PDFs into conversational interfaces with voice synthesis, auto summaries, and live transcripts.</p>
+        <ul class="proj-bullets">
+          <li>Voice-first PDF conversations via Vapi low-latency audio engine</li>
+          <li>AI voice personas powered by ElevenLabs TTS with preview selection</li>
+          <li>Auto-generated session transcripts & smart chapter summaries</li>
+          <li>Secure auth + subscription billing via Clerk</li>
+          <li>High-performance library search with global book collection</li>
+        </ul>
+        <div class="tech-row"><span class="tech-b">Next.js</span><span class="tech-b">MongoDB</span><span class="tech-b">Vapi</span><span class="tech-b">ElevenLabs</span><span class="tech-b">Clerk</span><span class="tech-b">TypeScript</span></div>
+        <div class="proj-links"><a href="https://github.com/shsaish006/EchoPages" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-tag">SYSTEMS · DATABASE</div>
+        <div class="proj-title">Intelligent Query Optimizer</div>
+        <p class="proj-desc">OptiQuery — SQL query processing tool that builds relational algebra trees and applies optimization techniques like predicate pushdown and join reordering with visual plan diffing.</p>
+        <ul class="proj-bullets">
+          <li>SQL-to-Relational Algebra parser using AST for rule-based transformations</li>
+          <li>Predicate pushdown & cost-based join reordering — 35% faster execution</li>
+          <li>Interactive query plan visualization built with D3.js SVG rendering</li>
+          <li>Before/after cost estimation in the UI for comparison</li>
+          <li>Supports complex multi-join queries with PostgreSQL backend</li>
+        </ul>
+        <div class="tech-row"><span class="tech-b">Python</span><span class="tech-b">SQL</span><span class="tech-b">PostgreSQL</span><span class="tech-b">D3.js</span><span class="tech-b">AST</span></div>
+        <div class="proj-links"><a href="https://github.com/shsaish006/Query-Optimization" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-tag">CLOUD · DEVOPS · AWS</div>
+        <div class="proj-title">On-Demand Infrastructure Migration</div>
+        <p class="proj-desc">Migrated a monolithic always-on EC2 scoring system to fully event-driven serverless architecture using AWS Fargate and Lambda — Kafka-triggered, scales to zero.</p>
+        <ul class="proj-bullets">
+          <li>~80% infrastructure cost reduction replacing always-on EC2 with Fargate</li>
+          <li>Container startup under 30 seconds — 70% responsiveness boost</li>
+          <li>100% submission lifecycle automated via Kafka → Lambda pipeline</li>
+          <li>90% code reusability via modular scorer logic & separation of concerns</li>
+          <li>Dynamic config via AWS Parameter Store — zero redeployment for changes</li>
+        </ul>
+        <div class="tech-row"><span class="tech-b">AWS Fargate</span><span class="tech-b">Lambda</span><span class="tech-b">Kafka</span><span class="tech-b">Docker</span><span class="tech-b">TypeScript</span><span class="tech-b">ECR</span></div>
+        <div class="proj-links"><a href="https://github.com/shsaish006/Marathon-Scorer" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-tag">AI · MERN STACK</div>
+        <div class="proj-title">Decision-IQ Intelligence</div>
+        <p class="proj-desc">AI-powered decision intelligence platform combining weighted scoring analytics with Gemini LLM-generated insights to help users make structured, explainable decisions.</p>
+        <ul class="proj-bullets">
+          <li>Weighted scoring: Total = Σ(weight × rating) across multiple criteria</li>
+          <li>Gemini API for explainable AI recommendations with confidence scores</li>
+          <li>Interactive analytics — bar/pie charts via Recharts</li>
+          <li>JWT auth + bcrypt + protected route middleware</li>
+          <li>Activity tracking, search filtering, pros/cons AI breakdown</li>
+        </ul>
+        <div class="tech-row"><span class="tech-b">React</span><span class="tech-b">Node.js</span><span class="tech-b">MongoDB</span><span class="tech-b">Gemini API</span><span class="tech-b">JWT</span><span class="tech-b">Recharts</span></div>
+        <div class="proj-links"><a href="https://github.com/shsaish006/DecisionIQ" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-tag">FULL-STACK · PERN</div>
+        <div class="proj-title">Academic Hub Platform</div>
+        <p class="proj-desc">High-performance PERN stack academic management system with multi-role access — Admin, Teacher, Student — real-time analytics, and automated scheduling backed by serverless PostgreSQL.</p>
+        <ul class="proj-bullets">
+          <li>Multi-role auth via Better-Auth + Arcjet security primitives & rate limiting</li>
+          <li>Type-safe data layer with Drizzle ORM + Neon serverless PostgreSQL</li>
+          <li>Code-based enrollment system inspired by Google Classroom model</li>
+          <li>Paginated faculty directory with advanced search & Cloudinary images</li>
+          <li>Real-time analytics dashboard via Refine headless framework</li>
+        </ul>
+        <div class="tech-row"><span class="tech-b">React</span><span class="tech-b">Node.js</span><span class="tech-b">PostgreSQL</span><span class="tech-b">Drizzle ORM</span><span class="tech-b">Refine</span><span class="tech-b">Arcjet</span></div>
+        <div class="proj-links"><a href="https://github.com/shsaish006/Academic-Hub-Platform" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-tag">BACKEND · API · NESTJS</div>
+        <div class="proj-title">Topcoder Lookups API</div>
+        <p class="proj-desc">Modernized Topcoder reference data API with NestJS, TypeScript, Prisma ORM, and PostgreSQL — full CRUD, JWT auth, role-based access, Swagger docs, and DynamoDB migration scripts.</p>
+        <ul class="proj-bullets">
+          <li>Admin & M2M client role-based authorization system</li>
+          <li>Full CRUD with filtering, pagination, and type-safe Prisma queries</li>
+          <li>DynamoDB-to-PostgreSQL data migration scripts included</li>
+          <li>Interactive Swagger / OpenAPI documentation</li>
+          <li>Unit and E2E test coverage with Jest</li>
+        </ul>
+        <div class="tech-row"><span class="tech-b">NestJS</span><span class="tech-b">TypeScript</span><span class="tech-b">Prisma</span><span class="tech-b">PostgreSQL</span><span class="tech-b">JWT</span><span class="tech-b">Swagger</span></div>
+        <div class="proj-links"><a href="https://github.com/shsaish006/DataForge-Lookups-API" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-tag">SYSTEMS · OS · C / ASM</div>
+        <div class="proj-title">Aurora – Experimental OS</div>
+        <p class="proj-desc">Custom OS kernel built from scratch in C and x86-64 assembly implementing memory management, round-robin scheduling, semaphore synchronization, and full exception handling.</p>
+        <ul class="proj-bullets">
+          <li>Custom malloc/free using mmap() with best-fit & block coalescing</li>
+          <li>4-level page table walker: PML4 → PDP → PD → PT with TLB flushing</li>
+          <li>Round-robin scheduler with full context switch & process states</li>
+          <li>Semaphore sem_wait/sem_post with wait queues & atomic CLI/STI</li>
+          <li>Memory inspector, vmmap viewer & circular trace buffer diagnostics</li>
+        </ul>
+        <div class="tech-row"><span class="tech-b">C (C11)</span><span class="tech-b">x86-64 ASM</span><span class="tech-b">GNU Make</span><span class="tech-b">GDB</span><span class="tech-b">POSIX</span></div>
+        <div class="proj-links"><a href="https://github.com/shsaish006/Aurora---Experimental-Operating-System" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-tag">C++ · OOP · SIMULATION</div>
+        <div class="proj-title">Alternative Routes</div>
+        <p class="proj-desc">High-performance OOP traffic simulation system modeling 1000+ concurrent vehicles with dynamic route optimization, multi-algorithm pathfinding, and real-time OpenCV heatmap visualization.</p>
+        <ul class="proj-bullets">
+          <li>Multi-algorithm support: A*, Dijkstra, Bellman-Ford pathfinding</li>
+          <li>40% reduced recalculation overhead via real-time speed adjustments</li>
+          <li>30% routing efficiency gain under randomized congestion stress tests</li>
+          <li>OpenCV traffic heatmaps & Matplotlib performance analytics</li>
+          <li>Google Test & Benchmark + Valgrind profiling for performance</li>
+        </ul>
+        <div class="tech-row"><span class="tech-b">C++17</span><span class="tech-b">OpenCV</span><span class="tech-b">CMake</span><span class="tech-b">Boost.Graph</span><span class="tech-b">Google Test</span></div>
+        <div class="proj-links"><a href="https://github.com/shsaish006/Alternative-Routes" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-tag">FINANCE · WEB</div>
+        <div class="proj-title">StockTrackPro</div>
+        <p class="proj-desc">Real-time stock tracking platform with live market data feeds, portfolio analytics, and watchlist management — delivering live prices, historical charts, and key financial metrics.</p>
+        <ul class="proj-bullets">
+          <li>Live stock price feeds with real-time market data integration</li>
+          <li>Portfolio tracking with gain/loss analytics and transaction history</li>
+          <li>Interactive historical price charts and trend analysis visualization</li>
+          <li>Watchlist management with custom price alert notifications</li>
+        </ul>
+        <div class="tech-row"><span class="tech-b">JavaScript</span><span class="tech-b">Stock APIs</span><span class="tech-b">Charts</span></div>
+        <div class="proj-links"><a href="https://github.com/shsaish006/StockTrackPro" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-tag">JAVA · SWING · OOP</div>
+        <div class="proj-title">ATM Simulator</div>
+        <p class="proj-desc">Java Swing-based ATM simulation with full GUI demonstrating core banking operations — balance inquiry, cash withdrawal with denomination validation, and deposit processing.</p>
+        <ul class="proj-bullets">
+          <li>MVC-like architecture: AtmGui, BankAccount, BankDatabase, CashDispenser</li>
+          <li>Secure PIN-based auth with masked password input (asterisk masking)</li>
+          <li>Cash dispensing logic with denomination breakdown validation</li>
+          <li>Full account lifecycle management with pre-loaded test accounts</li>
+        </ul>
+        <div class="tech-row"><span class="tech-b">Java</span><span class="tech-b">Java Swing</span><span class="tech-b">MVC</span><span class="tech-b">OOP</span></div>
+        <div class="proj-links"><a href="https://github.com/shsaish006/Project-Java" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DEEP DIVES -->
+  <section id="deepdives" class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">// blog.articles</div>
+        <div class="sec-title">Deep Dives</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--text3);margin-bottom:28px;">Click any topic to read the full deep dive — long-form explorations of CS fundamentals and advanced engineering.</p>
+    <div class="dives-grid">
+
+      <div class="dive-card" onclick="openArticle('sd')">
+        <div class="dive-icon">🌐</div>
+        <div class="dive-title">System Design Principles</div>
+        <div class="dive-sub">CAP theorem, load balancing, caching, sharding, microservices</div>
+        <span class="dive-arrow">↗</span>
+      </div>
+
+      <div class="dive-card" onclick="openArticle('dsa')">
+        <div class="dive-icon">🧠</div>
+        <div class="dive-title">Advanced DSA & Competitive Programming</div>
+        <div class="dive-sub">Segment trees, lazy propagation, DP optimization, graph algorithms</div>
+        <span class="dive-arrow">↗</span>
+      </div>
+
+      <div class="dive-card" onclick="openArticle('cloud')">
+        <div class="dive-icon">☁️</div>
+        <div class="dive-title">Cloud-Native Architecture (AWS)</div>
+        <div class="dive-sub">Serverless, event-driven systems, Fargate, Lambda, Kafka pipelines</div>
+        <span class="dive-arrow">↗</span>
+      </div>
+
+      <div class="dive-card" onclick="openArticle('os')">
+        <div class="dive-icon">💾</div>
+        <div class="dive-title">Operating Systems Internals</div>
+        <div class="dive-sub">Memory management, paging, scheduling algorithms, semaphores</div>
+        <span class="dive-arrow">↗</span>
+      </div>
+
+      <div class="dive-card" onclick="openArticle('db')">
+        <div class="dive-icon">🗄️</div>
+        <div class="dive-title">Database Internals & Query Optimization</div>
+        <div class="dive-sub">B-trees, indexing strategies, query planning, transaction isolation</div>
+        <span class="dive-arrow">↗</span>
+      </div>
+
+      <div class="dive-card" onclick="openArticle('webadv')">
+        <div class="dive-icon">⚡</div>
+        <div class="dive-title">Advanced Web Dev Techniques</div>
+        <div class="dive-sub">RSC, streaming SSR, edge functions, React Server Actions, ISR</div>
+        <span class="dive-arrow">↗</span>
+      </div>
+
+      <div class="dive-card" onclick="openArticle('kafka')">
+        <div class="dive-icon">📨</div>
+        <div class="dive-title">Event-Driven Architecture & Kafka</div>
+        <div class="dive-sub">Pub/sub patterns, consumer groups, offset management, exactly-once</div>
+        <span class="dive-arrow">↗</span>
+      </div>
+
+      <div class="dive-card" onclick="openArticle('cn')">
+        <div class="dive-icon">🔗</div>
+        <div class="dive-title">Computer Networks Deep Dive</div>
+        <div class="dive-sub">TCP/IP internals, HTTP/2, DNS resolution, WebSockets, TLS handshake</div>
+        <span class="dive-arrow">↗</span>
+      </div>
+
+      <div class="dive-card" onclick="openArticle('security')">
+        <div class="dive-icon">🛡️</div>
+        <div class="dive-title">Backend Security & Auth Patterns</div>
+        <div class="dive-sub">JWT internals, OAuth2 flows, RBAC, rate limiting, attack vectors</div>
+        <span class="dive-arrow">↗</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">// credentials.verified</div>
+        <div class="sec-title">Certificates</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="certs-track">
+      <a href="https://drive.google.com/file/d/10SYUtFeCk5hLjB3FEkX_THxJbJcVvmTm/view" target="_blank" class="cert-card">
+        <div class="cert-thumbnail">🏛️</div>
+        <div class="cert-info">
+          <div class="cert-name">Oracle AI Cloud Database Services</div>
+          <div class="cert-issuer">🔷 Oracle</div>
+          <div class="cert-view"><i class="fas fa-external-link-alt"></i> View Certificate</div>
+        </div>
+      </a>
+      <a href="https://drive.google.com/file/d/1ehkjyFveNuArgKb--VorORo8CKgwH9_R/view" target="_blank" class="cert-card">
+        <div class="cert-thumbnail">🚀</div>
+        <div class="cert-info">
+          <div class="cert-name">Cloud Infrastructure DevOps Professional</div>
+          <div class="cert-issuer">🔷 Oracle</div>
+          <div class="cert-view"><i class="fas fa-external-link-alt"></i> View Certificate</div>
+        </div>
+      </a>
+      <a href="https://drive.google.com/file/d/19TVzVK4h0HXxi8W9IhVNgeKxcflnDn9v/view" target="_blank" class="cert-card">
+        <div class="cert-thumbnail">⚡</div>
+        <div class="cert-info">
+          <div class="cert-name">C++ Programming</div>
+          <div class="cert-issuer">🟠 Neocolab</div>
+          <div class="cert-view"><i class="fas fa-external-link-alt"></i> View Certificate</div>
+        </div>
+      </a>
+      <a href="https://drive.google.com/file/d/17AP6J_Kbciqnc8o4eAmcbCHWGwCesBwP/view" target="_blank" class="cert-card">
+        <div class="cert-thumbnail">☕</div>
+        <div class="cert-info">
+          <div class="cert-name">Java Programming</div>
+          <div class="cert-issuer">🟠 Neocolab</div>
+          <div class="cert-view"><i class="fas fa-external-link-alt"></i> View Certificate</div>
+        </div>
+      </a>
+      <a href="https://drive.google.com/file/d/109BFKt1wvNRMRifO3eq8l03_9sR1bjan/view" target="_blank" class="cert-card">
+        <div class="cert-thumbnail">🌳</div>
+        <div class="cert-info">
+          <div class="cert-name">Data Structures & Algorithms</div>
+          <div class="cert-issuer">🟠 Neocolab</div>
+          <div class="cert-view"><i class="fas fa-external-link-alt"></i> View Certificate</div>
+        </div>
+      </a>
+      <a href="https://drive.google.com/file/d/1YlKkRW0Qyzw0j3FRawDNTo7Yk-Nj1kXw/view" target="_blank" class="cert-card">
+        <div class="cert-thumbnail">🎯</div>
+        <div class="cert-info">
+          <div class="cert-name">GFG 160 Days of Code Challenge</div>
+          <div class="cert-issuer">🟢 GeeksForGeeks</div>
+          <div class="cert-view"><i class="fas fa-external-link-alt"></i> View Certificate</div>
+        </div>
+      </a>
+      <a href="https://drive.google.com/file/d/1mznuYbZYYajGhZq05gwpQmVb1aO0lgKD/view" target="_blank" class="cert-card">
+        <div class="cert-thumbnail">🖥️</div>
+        <div class="cert-info">
+          <div class="cert-name">Human Computer Interactions</div>
+          <div class="cert-issuer">🔵 NPTEL · IIT</div>
+          <div class="cert-view"><i class="fas fa-external-link-alt"></i> View Certificate</div>
+        </div>
+      </a>
+      <a href="https://drive.google.com/file/d/1UZyv9YhTsAZ_swYVzeaqEd7agAoXNBDl/view" target="_blank" class="cert-card">
+        <div class="cert-thumbnail">🏆</div>
+        <div class="cert-info">
+          <div class="cert-name">AlgoUtsav Finalist</div>
+          <div class="cert-issuer">🥇 Top among 22k+ students</div>
+          <div class="cert-view"><i class="fas fa-external-link-alt"></i> View Certificate</div>
+        </div>
+      </a>
+      <a href="https://drive.google.com/file/d/1ss7FQYW4OqVWbWrA7XwOIwOA3vE9Yrf8/view" target="_blank" class="cert-card">
+        <div class="cert-thumbnail">🥈</div>
+        <div class="cert-info">
+          <div class="cert-name">Shaastra Finalist – Ranked 64th</div>
+          <div class="cert-issuer">⚙️ IIT Madras · 22k+ participants</div>
+          <div class="cert-view"><i class="fas fa-external-link-alt"></i> View Certificate</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- TRAINING -->
+  <section id="training" class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">// professional.training</div>
+        <div class="sec-title">Training</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="training-box">
+      <div class="training-title">Mastering Advanced Java & JDBC-Based Database-Driven Applications</div>
+      <div class="training-org">// Professional Certification Program &nbsp;·&nbsp; <a href="https://drive.google.com/file/d/16TI3aojRDJ95g8n69pY8lkLLxh3xHOtx/view" target="_blank" style="color:var(--cyan);text-decoration:none;">View Certificate ↗</a></div>
+      <ul>
+        <li>Engineered scalable backend using System Design, Java, JDBC, and multithreading for high-performance throughput under concurrent load.</li>
+        <li>Implemented real-world database-driven architecture with connection pooling, query optimization, and efficient transaction management.</li>
+        <li>Built enterprise-grade data access layers applying JDBC best practices, prepared statements, and ORM-like abstraction patterns.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">// hall.of.fame</div>
+        <div class="sec-title">Achievements</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="ach-list">
+      <div class="ach-item">
+        <span class="ach-icon">🌍</span>
+        <p class="ach-text">Regionalist at <strong>IICPC Codefest 2026</strong> and ranked <strong>86th (Online)</strong> in IICPC Quantfest 2025 — competing among elite programmers across India.</p>
+      </div>
+      <div class="ach-item">
+        <span class="ach-icon">🎖️</span>
+        <p class="ach-text">Ranked <strong>59th individually</strong> in the MIT2 Winter Coding Contest, competing against top coders from premier institutions worldwide.</p>
+      </div>
+      <div class="ach-item">
+        <span class="ach-icon">🏆</span>
+        <p class="ach-text"><strong>AlgoUtsav Finalist</strong> — selected among top performers out of 22,000+ participating students across India for algorithmic excellence.</p>
+      </div>
+      <div class="ach-item">
+        <span class="ach-icon">🥈</span>
+        <p class="ach-text"><strong>Shaastra Finalist – Ranked 64th</strong> out of 22,000+ participants at IIT Madras's flagship technical festival — one of India's most prestigious student competitions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CODING PROFILES -->
+  <section id="coding" class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">// competitive.programming</div>
+        <div class="sec-title">Coding Profiles</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="solved-bar">
+      <div class="solved-num">2000+</div>
+      <div>
+        <div class="solved-txt" style="font-size:15px;font-weight:600;color:var(--text);">DSA Problems Solved</div>
+        <div class="solved-txt">Across Codeforces, LeetCode, CodeChef, GFG &amp; more · <a href="https://codolio.com/profile/Shivam.jpg" target="_blank">View on Codolio →</a></div>
+      </div>
+    </div>
+    <div class="profiles-grid">
+      <a href="https://codeforces.com/profile/Shivam.jpg" target="_blank" class="prof-card">
+        <span class="prof-icon">🔴</span>
+        <div><div class="prof-platform">Codeforces</div><div class="prof-detail">Expert · Top 1% Nationwide</div></div>
+        <span class="prof-badge">1822 ↑</span>
+      </a>
+      <a href="https://www.codechef.com/users/saish007" target="_blank" class="prof-card">
+        <span class="prof-icon">⭐</span>
+        <div><div class="prof-platform">CodeChef</div><div class="prof-detail">6-Star · AIR 179 / 100k+</div></div>
+        <span class="prof-badge">2203 ↑</span>
+      </a>
+      <a href="https://leetcode.com/u/shivam_jpg/" target="_blank" class="prof-card">
+        <span class="prof-icon">🟡</span>
+        <div><div class="prof-platform">LeetCode</div><div class="prof-detail">Guardian · Top 0.8% Globally</div></div>
+        <span class="prof-badge">2203 ↑</span>
+      </a>
+      <a href="https://www.geeksforgeeks.org/profile/shivams7gvr" target="_blank" class="prof-card">
+        <span class="prof-icon">🟢</span>
+        <div><div class="prof-platform">GeeksForGeeks</div><div class="prof-detail">4-Star Coder · Coding Score 2234</div></div>
+        <span class="prof-badge">2234 ↑</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">// academic.background</div>
+        <div class="sec-title">Education</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="edu-box">
+      <span class="edu-icon">🏛️</span>
+      <div>
+        <div class="edu-inst">Lovely Professional University</div>
+        <div class="edu-degree">Bachelor of Technology – Computer Science & Engineering</div>
+        <div class="edu-loc">Phagwara, Punjab</div>
+        <div class="edu-chips">
+          <span class="edu-chip">Aug 2023 – Present</span>
+          <span class="edu-chip">CGPA: 8.7 / 10.0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- RESUME -->
+  <section id="resume" class="resume-section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">// curriculum.vitae</div>
+        <div class="sec-title">Resume</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="resume-wrap">
+
+      <!-- LEFT COLUMN -->
+      <div class="resume-left">
+
+        <!-- Work Experience -->
+        <div class="res-block">
+          <div class="res-block-title">Work Experience</div>
+          <div class="res-entry">
+            <div class="res-entry-header">
+              <div class="res-entry-title">Software Engineer Intern</div>
+              <div class="res-entry-period">Jun '25 – Jul '25</div>
+            </div>
+            <div class="res-entry-org">Winvesta</div>
+            <ul class="res-entry-bullets">
+              <li>Developed scalable Python-based backend to handle concurrent log streams using multithreading.</li>
+              <li>Built real-time metrics pipeline with WebSockets and Redis, reducing error detection time by 70%.</li>
+              <li>Automated stack-trace analysis with real-time dashboard, improving incident response time by 60%.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Projects highlight -->
+        <div class="res-block">
+          <div class="res-block-title">Key Projects</div>
+          <div class="res-entry">
+            <div class="res-entry-header">
+              <div class="res-entry-title">EchoPages – AI Voice Platform</div>
+              <div class="res-entry-period">Feb '26 – Mar '26</div>
+            </div>
+            <div class="res-entry-org">Next.js · Vapi · ElevenLabs · MongoDB · TypeScript</div>
+            <ul class="res-entry-bullets">
+              <li>Built production-grade AI voice platform for real-time document interactions with context retrieval.</li>
+              <li>Designed scalable full-stack architecture with secure auth and optimized processing pipelines.</li>
+              <li>Built reusable, type-safe frontend components ensuring high performance and clean architecture.</li>
+            </ul>
+          </div>
+          <div class="res-entry">
+            <div class="res-entry-header">
+              <div class="res-entry-title">On-Demand Infrastructure Migration</div>
+              <div class="res-entry-period">Jun '25 – Sep '25</div>
+            </div>
+            <div class="res-entry-org">AWS Fargate · Lambda · Kafka · TypeScript · Docker</div>
+            <ul class="res-entry-bullets">
+              <li>Designed event-driven architecture reducing infrastructure cost by ~80% and latency by ~70%.</li>
+              <li>Implemented asynchronous processing pipeline for scalable and reliable execution.</li>
+              <li>Converted monolithic system into microservices for better scalability and robustness.</li>
+            </ul>
+          </div>
+          <div class="res-entry">
+            <div class="res-entry-header">
+              <div class="res-entry-title">Intelligent Query Optimization</div>
+              <div class="res-entry-period">Jan '26 – Feb '26</div>
+            </div>
+            <div class="res-entry-org">Python · SQL · PostgreSQL · D3.js · AST Parsing</div>
+            <ul class="res-entry-bullets">
+              <li>SQL-to-Relational Algebra parser using AST for rule-based query transformations.</li>
+              <li>Predicate pushdown + cost-based join reordering — 35% faster query execution.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="res-block">
+          <div class="res-block-title">Education</div>
+          <div class="res-edu">
+            <div class="res-edu-icon">🏛️</div>
+            <div>
+              <div class="res-edu-inst">Lovely Professional University</div>
+              <div class="res-edu-deg">B.Tech – Computer Science & Engineering</div>
+              <div style="font-size:11px;color:#6b7280;margin-top:2px;">Phagwara, Punjab</div>
+              <div class="res-edu-meta">
+                <span class="res-edu-chip">Aug 2023 – Present</span>
+                <span class="res-edu-chip">CGPA 8.7 / 10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /LEFT -->
+
+      <!-- RIGHT COLUMN -->
+      <div class="resume-right">
+
+        <!-- Technical Skills -->
+        <div class="res-block">
+          <div class="res-block-title">Technical Skills</div>
+          <div class="res-skills">
+            <div class="res-skill-row">
+              <div class="res-skill-label">Languages</div>
+              <div class="res-skill-tags">
+                <span class="res-skill-tag">C</span><span class="res-skill-tag">C++</span><span class="res-skill-tag">Java</span><span class="res-skill-tag">Python</span><span class="res-skill-tag">TypeScript</span>
+              </div>
+            </div>
+            <div class="res-skill-row">
+              <div class="res-skill-label">Web Dev</div>
+              <div class="res-skill-tags">
+                <span class="res-skill-tag">React.js</span><span class="res-skill-tag">Next.js</span><span class="res-skill-tag">Node.js</span><span class="res-skill-tag">Express.js</span><span class="res-skill-tag">HTML5</span><span class="res-skill-tag">CSS3</span>
+              </div>
+            </div>
+            <div class="res-skill-row">
+              <div class="res-skill-label">Cloud</div>
+              <div class="res-skill-tags">
+                <span class="res-skill-tag">AWS</span><span class="res-skill-tag">GCP</span><span class="res-skill-tag">Docker</span><span class="res-skill-tag">Kubernetes</span><span class="res-skill-tag">Terraform</span><span class="res-skill-tag">CI/CD</span>
+              </div>
+            </div>
+            <div class="res-skill-row">
+              <div class="res-skill-label">Database</div>
+              <div class="res-skill-tags">
+                <span class="res-skill-tag">PostgreSQL</span><span class="res-skill-tag">MongoDB</span><span class="res-skill-tag">Redis</span><span class="res-skill-tag">Kafka</span><span class="res-skill-tag">Prisma</span>
+              </div>
+            </div>
+            <div class="res-skill-row">
+              <div class="res-skill-label">Core CS</div>
+              <div class="res-skill-tags">
+                <span class="res-skill-tag">DSA</span><span class="res-skill-tag">DBMS</span><span class="res-skill-tag">OOP</span><span class="res-skill-tag">OS</span><span class="res-skill-tag">Networks</span><span class="res-skill-tag">System Design</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coding Profiles -->
+        <div class="res-block">
+          <div class="res-block-title">Coding Profiles</div>
+          <ul class="res-cp-list">
+            <li class="res-cp-item">
+              <div class="res-cp-left"><span>🔴</span> <a href="https://codeforces.com/profile/Shivam.jpg" target="_blank" style="color:#111827;text-decoration:none;">Codeforces</a></div>
+              <div><div class="res-cp-badge">Expert · 1822</div><div class="res-cp-sub">Top 1% Nationwide</div></div>
+            </li>
+            <li class="res-cp-item">
+              <div class="res-cp-left"><span>⭐</span> <a href="https://www.codechef.com/users/saish007" target="_blank" style="color:#111827;text-decoration:none;">CodeChef</a></div>
+              <div><div class="res-cp-badge">6★ · 2203</div><div class="res-cp-sub">AIR 179 / 100k+</div></div>
+            </li>
+            <li class="res-cp-item">
+              <div class="res-cp-left"><span>🟡</span> <a href="https://leetcode.com/u/shivam_jpg/" target="_blank" style="color:#111827;text-decoration:none;">LeetCode</a></div>
+              <div><div class="res-cp-badge">Guardian · 2203</div><div class="res-cp-sub">Top 0.8% Globally</div></div>
+            </li>
+            <li class="res-cp-item">
+              <div class="res-cp-left"><span>🟢</span> <a href="https://www.geeksforgeeks.org/profile/shivams7gvr" target="_blank" style="color:#111827;text-decoration:none;">GeeksForGeeks</a></div>
+              <div><div class="res-cp-badge">4★ · 2234</div><div class="res-cp-sub">Coding Score</div></div>
+            </li>
+            <li class="res-cp-item">
+              <div class="res-cp-left"><span>🔗</span> <a href="https://codolio.com/profile/Shivam.jpg" target="_blank" style="color:#111827;text-decoration:none;">Codolio</a></div>
+              <div><div class="res-cp-badge">2000+ solved</div><div class="res-cp-sub">All platforms</div></div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Achievements -->
+        <div class="res-block">
+          <div class="res-block-title">Achievements</div>
+          <ul class="res-ach-list">
+            <li><span>🌍</span> Regionalist at <strong>IICPC Codefest 2026</strong> · Ranked 86th (Online) IICPC Quantfest 2025</li>
+            <li><span>🎖️</span> Ranked <strong>59th individually</strong> in MIT2 Winter Coding Contest worldwide</li>
+            <li><span>🏆</span> <strong>AlgoUtsav Finalist</strong> — top performer among 22,000+ students</li>
+            <li><span>🥈</span> <strong>Shaastra Finalist</strong> – Ranked 64th / 22k+ participants · IIT Madras</li>
+          </ul>
+        </div>
+
+        <!-- Certificates -->
+        <div class="res-block">
+          <div class="res-block-title">Certificates</div>
+          <ul class="res-cert-list">
+            <li>🏛️ Oracle AI Cloud Database Services <a href="https://drive.google.com/file/d/10SYUtFeCk5hLjB3FEkX_THxJbJcVvmTm/view" target="_blank">View ↗</a></li>
+            <li>🚀 Oracle Cloud Infrastructure DevOps Professional <a href="https://drive.google.com/file/d/1ehkjyFveNuArgKb--VorORo8CKgwH9_R/view" target="_blank">View ↗</a></li>
+            <li>⚡ C++ Programming — Neocolab <a href="https://drive.google.com/file/d/19TVzVK4h0HXxi8W9IhVNgeKxcflnDn9v/view" target="_blank">View ↗</a></li>
+            <li>☕ Java Programming — Neocolab <a href="https://drive.google.com/file/d/17AP6J_Kbciqnc8o4eAmcbCHWGwCesBwP/view" target="_blank">View ↗</a></li>
+            <li>🌳 DSA — Neocolab <a href="https://drive.google.com/file/d/109BFKt1wvNRMRifO3eq8l03_9sR1bjan/view" target="_blank">View ↗</a></li>
+            <li>🎯 GFG 160 Days Challenge <a href="https://drive.google.com/file/d/1YlKkRW0Qyzw0j3FRawDNTo7Yk-Nj1kXw/view" target="_blank">View ↗</a></li>
+            <li>🖥️ HCI — NPTEL <a href="https://drive.google.com/file/d/1mznuYbZYYajGhZq05gwpQmVb1aO0lgKD/view" target="_blank">View ↗</a></li>
+            <li>🏆 Advanced Java & JDBC Training <a href="https://drive.google.com/file/d/16TI3aojRDJ95g8n69pY8lkLLxh3xHOtx/view" target="_blank">View ↗</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="res-block">
+          <div class="res-block-title">Contact</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#374151;">
+              <i class="fas fa-envelope" style="color:#4f46e5;width:16px;"></i>
+              <a href="mailto:shivamsai006@gmail.com" style="color:#4f46e5;text-decoration:none;">shivamsai006@gmail.com</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#374151;">
+              <i class="fab fa-github" style="color:#4f46e5;width:16px;"></i>
+              <a href="https://github.com/shsaish006" target="_blank" style="color:#4f46e5;text-decoration:none;">github.com/shsaish006</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#374151;">
+              <i class="fab fa-linkedin-in" style="color:#4f46e5;width:16px;"></i>
+              <a href="https://linkedin.com/in/shivam-kumar-singh" target="_blank" style="color:#4f46e5;text-decoration:none;">linkedin.shivamkumarsingh006</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#374151;">
+              <i class="fas fa-phone" style="color:#4f46e5;width:16px;"></i>
+              <span>+91-9625124611</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /RIGHT -->
+    </div>
+
+    <div class="resume-dl-wrap">
+      <a href="/mnt/user-data/uploads/Meta_Web1.pdf" download="Shivam_Kumar_Singh_Resume.pdf" class="resume-dl">
+        <i class="fas fa-download"></i> Download Full Resume (PDF)
+      </a>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">// get.in.touch</div>
+        <div class="sec-title">Get In Touch</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h3>Let's Connect</h3>
+        <p>Open to internships, full-time roles, open-source collaborations, and interesting engineering conversations. Don't hesitate to reach out!</p>
+        <div class="contact-icons">
+          <a href="https://github.com/shsaish006" target="_blank" class="contact-icon-btn" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/shivam-kumar-singh" target="_blank" class="contact-icon-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="/cdn-cgi/l/email-protection#afdcc7c6d9cec2efcad7cec2dfc3ca81ccc0c2" class="contact-icon-btn" title="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://codolio.com/profile/Shivam.jpg" target="_blank" class="contact-icon-btn" title="Codolio"><i class="fas fa-layer-group"></i></a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <h3>Send a Message</h3>
+        <input class="c-input" type="text" placeholder="Your Name">
+        <input class="c-input" type="email" placeholder="Your Email">
+        <textarea class="c-input" placeholder="Your Message"></textarea>
+        <button class="c-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Built by <span>Shivam Kumar Singh</span> · 2025 · <span>Always building, always learning.</span></p>
+  </footer>
+
+</main>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// LIGHT ABSTRACT BACKGROUND – subtle floating orbs
+(function(){
+  const canvas = document.getElementById('isoCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, orbs=[], frame=0;
+  function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; initOrbs(); }
+  function rand(a,b){return a+Math.random()*(b-a);}
+  function initOrbs(){
+    orbs=[];
+    const cols=['rgba(79,70,229,0.04)','rgba(99,102,241,0.035)','rgba(124,58,237,0.03)','rgba(79,70,229,0.025)'];
+    for(let i=0;i<12;i++){
+      orbs.push({x:rand(0,W),y:rand(0,H),r:rand(80,280),vx:rand(-0.15,0.15),vy:rand(-0.12,0.12),col:cols[Math.floor(rand(0,cols.length))]});
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(const o of orbs){
+      o.x+=o.vx; o.y+=o.vy;
+      if(o.x<-o.r) o.x=W+o.r;
+      if(o.x>W+o.r) o.x=-o.r;
+      if(o.y<-o.r) o.y=H+o.r;
+      if(o.y>H+o.r) o.y=-o.r;
+      const g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+      g.addColorStop(0,o.col);
+      g.addColorStop(1,'transparent');
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(o.x,o.y,o.r,0,Math.PI*2); ctx.fill();
+    }
+    frame++; requestAnimationFrame(draw);
+  }
+  resize(); window.addEventListener('resize',resize); draw();
+})();
+
+// constellation removed for light theme
+
+
+// FLOATING CODE PARTICLES
+const codeSnippets = ['{}','</>','//','fn()','[];','&&','||','===','=>','async','await','import','class','const','while','return','null','true','#!','>>','<<','0x','$_','λ','∑','Δ','π'];
+const container = document.getElementById('particles');
+for(let i=0;i<22;i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.textContent = codeSnippets[Math.floor(Math.random()*codeSnippets.length)];
+  p.style.left = Math.random()*100 + 'vw';
+  p.style.animationDuration = (18 + Math.random()*30) + 's';
+  p.style.animationDelay = (-Math.random()*40) + 's';
+  p.style.fontSize = (9 + Math.random()*7) + 'px';
+  p.style.opacity = (0.06 + Math.random()*0.1);
+  container.appendChild(p);
+}
+
+// TYPED ROLE - cycles through adjectives before ENGINEER
+const roles = ['Systems', 'Backend', 'Cloud', 'Full-Stack', 'Problem-Solver'];
+let ri=0, ci=0, del=false;
+const el = document.getElementById('typed-role');
+function typeIt(){
+  const cur = roles[ri];
+  if(!del){
+    el.textContent = cur.slice(0,++ci);
+    if(ci===cur.length){del=true;setTimeout(typeIt,2200);return;}
+  } else {
+    el.textContent = cur.slice(0,--ci);
+    if(ci===0){del=false;ri=(ri+1)%roles.length;}
+  }
+  setTimeout(typeIt, del?45:90);
+}
+typeIt();
+
+// ARTICLE DATA
+const articles = {
+  sd: {
+    tag:'// SYSTEM DESIGN',
+    title:'System Design Principles',
+    sub:'A deep exploration of how large-scale systems are designed, scaled, and made resilient — from first principles to production patterns.',
+    body:`
+<h3>What is System Design?</h3>
+<p>System design is the process of defining the architecture, components, modules, interfaces, and data flow of a system to satisfy specified requirements. It bridges the gap between a feature request and a working, scalable production service that can handle millions of users.</p>
+<div class="highlight">"Every distributed system is a system that can fail in ways your laptop never will." — The core challenge of system design is building systems that are correct despite failure.</div>
+<h3>The CAP Theorem</h3>
+<p>The CAP theorem states that any distributed data store can only provide two of the following three guarantees simultaneously: <code>Consistency</code>, <code>Availability</code>, and <code>Partition Tolerance</code>. Since network partitions are unavoidable in practice, designers must choose between CP systems (like HBase, ZooKeeper) and AP systems (like Cassandra, DynamoDB).</p>
+<h3>Load Balancing Strategies</h3>
+<p>Load balancers distribute incoming traffic across multiple servers to ensure no single server is overwhelmed. Common algorithms include Round Robin, Least Connections, IP Hash, and Weighted Round Robin. Modern systems use Layer 7 load balancers that can route based on HTTP headers, cookies, and URL paths — enabling blue-green deployments and A/B testing.</p>
+<h3>Caching Layers</h3>
+<p>Caching is one of the most impactful optimizations in system design. Redis and Memcached serve as in-memory caches that reduce database load by orders of magnitude. Cache invalidation strategies — TTL-based expiry, write-through, write-behind, and cache-aside — are critical to get right. Cache stampedes during cold starts can be mitigated with probabilistic early expiry and distributed locks.</p>
+<h3>Database Sharding & Replication</h3>
+<p>When a single database can't handle the load, we shard — partitioning data horizontally across multiple nodes. Sharding strategies include range-based, hash-based, and directory-based partitioning. Replication (master-slave or multi-master) ensures high availability and read scalability. Consistent hashing minimizes data movement during shard rebalancing.</p>
+<h3>Microservices vs Monolith</h3>
+<p>Microservices decompose a system into independently deployable services with well-defined APIs. Benefits include independent scaling, technology diversity, and team autonomy. However, they introduce distributed systems complexity: network latency, partial failures, distributed transactions, and service discovery. The choice depends on team size, complexity, and operational maturity.</p>
+<h3>Message Queues & Event-Driven Design</h3>
+<p>Asynchronous message queues (Kafka, RabbitMQ, SQS) decouple producers from consumers, providing backpressure handling and fault tolerance. Event-driven architectures allow systems to react to state changes in real time, enabling CQRS, event sourcing, and saga patterns for distributed transactions without two-phase commit.</p>
+`
+  },
+  dsa:{
+    tag:'// ALGORITHMS & DATA STRUCTURES',
+    title:'Advanced DSA & Competitive Programming',
+    sub:'From basic arrays to competitive-grade algorithms — a thorough journey through data structures, paradigms, and optimization techniques.',
+    body:`
+<h3>Why DSA Matters in Practice</h3>
+<p>Data structures and algorithms are not just for interviews — they define the efficiency boundaries of your software. A poorly chosen data structure can turn an O(log n) operation into O(n²), making the difference between a millisecond response and a timeout in production. After solving 2000+ problems across Codeforces (Expert, 1822), LeetCode (Guardian, 2203), and CodeChef (6★, AIR 179), I've internalized these patterns deeply.</p>
+<h3>Segment Trees & Lazy Propagation</h3>
+<p>Segment trees allow range queries (sum, min, max) and point updates in O(log n). With lazy propagation, range updates also become O(log n). This is critical for competitive programming problems involving range operations with many queries. The key insight is deferring updates using a lazy tag and propagating down only when necessary.</p>
+<div class="highlight">Segment trees with lazy propagation elegantly solve problems that would be O(n²) naively — such as range assignment + range sum queries — bringing them to O(n log n).</div>
+<h3>Dynamic Programming Optimization</h3>
+<p>Beyond basic 2D DP, advanced techniques include: Divide & Conquer DP (for monotone optimization), Convex Hull Trick (for linear function minimization), Knuth's Optimization (for interval DP on monotone cost), and Bitmasking DP for subset enumeration problems. These reduce O(n³) solutions to O(n² log n) or even O(n log n).</p>
+<h3>Graph Algorithms Deep Dive</h3>
+<p>Strongly Connected Components (Tarjan's, Kosaraju's), Bridges & Articulation Points, Bipartite Matching (Hopcroft-Karp), Maximum Flow (Dinic's algorithm with BFS layered graphs), and Minimum Cost Flow — these form the backbone of complex graph problems in competitive programming and real systems like network routing and task scheduling.</p>
+<h3>String Algorithms</h3>
+<p>KMP, Z-algorithm, Rabin-Karp, Suffix Arrays with LCP, Suffix Automata, and Aho-Corasick for multi-pattern matching. Suffix arrays built in O(n log n) with SA-IS enable powerful string processing used in DNA sequencing, data compression, and full-text search engines.</p>
+<h3>Competitive Programming Approach</h3>
+<p>The mindset shift from "solving problems" to "competing at high level" involves: recognizing problem patterns in under 5 minutes, writing clean correct code under pressure, debugging in O(1) time using stress testing, and managing time during multi-problem contests. Participating in Codeforces rounds regularly has sharpened my ability to think algorithmically under constraints.</p>
+`
+  },
+  cloud:{
+    tag:'// CLOUD & SERVERLESS',
+    title:'Cloud-Native Architecture (AWS)',
+    sub:'Building event-driven, scalable, and cost-efficient systems on AWS — from EC2 to Fargate, Lambda, and beyond.',
+    body:`
+<h3>The Cloud-Native Shift</h3>
+<p>Cloud-native architecture means designing applications that fully leverage cloud primitives: elasticity, managed services, pay-per-use economics, and global distribution. It's a fundamental paradigm shift from "lift and shift" (moving on-prem servers to VMs) to truly leveraging the cloud as a platform. My infrastructure migration project embodies this — cutting costs by 80% by moving from always-on EC2 to event-driven Fargate.</p>
+<h3>Serverless with AWS Lambda</h3>
+<p>Lambda executes code in response to events — HTTP requests via API Gateway, S3 object uploads, Kafka messages via MSK, or schedule triggers via EventBridge. Cold starts (50ms–1s) are the primary latency concern, mitigated by provisioned concurrency. Lambda functions are stateless by design, pushing state to DynamoDB, ElastiCache, or S3 — making them inherently scalable.</p>
+<h3>AWS Fargate & Container Orchestration</h3>
+<p>Fargate is serverless compute for containers — you define CPU/memory and the container image, AWS handles the underlying EC2 fleet. Unlike EC2-based ECS, you pay only for the vCPU and memory consumed during task execution. Combined with Kafka triggers via AWS MSK and Lambda, Fargate enables on-demand scoring pipelines that scale to zero when idle — achieving sub-30-second container startup latency.</p>
+<div class="highlight">The key insight: always-on infrastructure is the enemy of cost efficiency. Event-driven, ephemeral compute like Fargate + Lambda achieves the same throughput at a fraction of the cost.</div>
+<h3>Event-Driven Pipelines with Kafka</h3>
+<p>Apache Kafka on AWS MSK provides durable, ordered event streaming. A Lambda function subscribes to a Kafka topic, processes each submission event, spins up a Fargate task for scoring, stores results in S3/DynamoDB, and calls back the Review API. This completely decouples the submission interface from the scoring engine, allowing each to scale independently.</p>
+<h3>AWS Parameter Store & Secrets Manager</h3>
+<p>AWS Systems Manager Parameter Store provides a hierarchical key-value store for configuration — enabling dynamic runtime configuration without code changes or redeployment. Secrets Manager handles rotating credentials (DB passwords, API keys) with automatic rotation. Together, they eliminate hardcoded configuration and enable environment-specific behavior via a single parameter path change.</p>
+<h3>Infrastructure as Code with Terraform</h3>
+<p>Terraform allows declaring cloud infrastructure in HCL — VPCs, security groups, ECS clusters, Lambda functions, IAM roles — in version-controlled, repeatable configurations. Terraform state tracks the real-world infrastructure, enabling drift detection and safe plan/apply workflows. Combined with CI/CD pipelines, infrastructure changes go through the same review process as application code.</p>
+`
+  },
+  os:{
+    tag:'// OPERATING SYSTEMS',
+    title:'Operating Systems Internals',
+    sub:'From bare metal to processes — a deep dive into how operating systems manage memory, schedule processes, and abstract hardware.',
+    body:`
+<h3>Why OS Knowledge Matters for Engineers</h3>
+<p>Understanding operating systems gives engineers superpowers: you understand why context switches are expensive, why memory allocation matters, how system calls work, and why concurrency is hard. These insights directly impact how you write performant, correct multi-threaded applications. My Aurora OS project implements these concepts from scratch in C and x86-64 assembly.</p>
+<h3>Virtual Memory & Paging</h3>
+<p>Virtual memory gives each process the illusion of having a large, contiguous address space. The CPU's MMU translates virtual addresses to physical addresses using page tables. Modern x86-64 uses 4-level paging: PML4 → PDP → PD → PT. Each level is a 4KB page of 512 entries. The TLB caches recent translations; TLB flushes (INVLPG instruction) are expensive — a source of performance overhead in high-page-table-modification workloads.</p>
+<div class="highlight">Building a 4-level page table walker in C taught me that every virtual address is a structured index into four nested arrays — something that reads like elegant pointer arithmetic when you understand it.</div>
+<h3>Memory Allocation Algorithms</h3>
+<p>The C runtime's malloc is built on top of OS primitives (mmap, sbrk). Custom allocators implement free list management with first-fit, best-fit, or worst-fit strategies. Block splitting (using a too-large free block) and coalescing (merging adjacent free blocks) prevent fragmentation. Arena allocators and slab allocators in the Linux kernel optimize for specific allocation sizes to minimize overhead.</p>
+<h3>Process Scheduling</h3>
+<p>The CPU scheduler decides which runnable process gets CPU time. Round-robin with time slices (100ms in my OS) ensures fairness. Linux's CFS (Completely Fair Scheduler) uses a red-black tree sorted by virtual runtime, targeting equal CPU share for all processes. Real-time scheduling (FIFO, RR) provides latency guarantees for time-sensitive tasks. Context switching involves saving all CPU registers (GPRs, FPU state, segment registers) — approximately 3-8μs of overhead.</p>
+<h3>Synchronization Primitives</h3>
+<p>Race conditions arise when multiple threads access shared state without coordination. Mutexes, semaphores, and read-write locks prevent data races. Semaphores (sem_wait/sem_post) use wait queues — blocked threads sleep rather than spin. Spinlocks (using atomic test-and-set or compare-and-swap) avoid the overhead of sleep/wake but waste CPU — suitable only for very short critical sections in the kernel. Condition variables enable efficient signaling patterns.</p>
+<h3>System Calls & Kernel-User Boundary</h3>
+<p>System calls are the API between user space and the kernel. On x86-64, the SYSCALL instruction saves user state, switches privilege level to Ring 0, and jumps to the kernel entry point. The kernel validates arguments (preventing privilege escalation), performs the operation, and returns via SYSRET. Understanding this explains why file I/O is expensive — even a small read involves a privilege switch, kernel buffer copy, and switch back.</p>
+`
+  },
+  db:{
+    tag:'// DATABASE INTERNALS',
+    title:'Database Internals & Query Optimization',
+    sub:'How databases actually work under the hood — B-trees, query planning, indexing, and transaction isolation levels.',
+    body:`
+<h3>Storage Engines & B-Trees</h3>
+<p>Most relational databases (PostgreSQL, MySQL/InnoDB) store data in B+ trees — a balanced tree where all data lives in leaf nodes and internal nodes serve as a sorted index. B+ trees offer O(log n) lookup, O(log n) insert/delete, and excellent cache performance due to high fan-out (hundreds of children per node). Understanding this explains why sequential reads outperform random reads — and why clustered indexes on primary keys are so efficient.</p>
+<h3>Query Planning & Execution</h3>
+<p>When PostgreSQL receives a SQL query, it parses it into an AST, rewrites it (applying view substitutions and rule transformations), then generates a query plan using its cost-based optimizer. The planner evaluates alternative execution strategies (seq scan vs index scan, hash join vs merge join vs nested loop), estimates their cost using table statistics (row counts, column cardinality, histogram distributions), and selects the minimum-cost plan.</p>
+<div class="highlight">My Query Optimizer project implements these ideas from scratch — parsing SQL into AST, building a relational algebra tree, applying predicate pushdown, and estimating execution cost — achieving 35% faster query execution on complex joins.</div>
+<h3>Indexing Strategies</h3>
+<p>Indexes trade write overhead for read speed. B-tree indexes excel at range queries and equality checks. Hash indexes are O(1) for equality but useless for range queries. GIN (Generalized Inverted Index) indexes support full-text search and JSONB containment. Partial indexes index only rows matching a condition — perfect for sparse columns. Covering indexes include all columns needed by a query, avoiding table heap access entirely.</p>
+<h3>Transaction Isolation Levels</h3>
+<p>SQL defines four isolation levels: Read Uncommitted, Read Committed, Repeatable Read, and Serializable — each preventing progressively more anomalies (dirty reads, non-repeatable reads, phantom reads). PostgreSQL uses MVCC (Multi-Version Concurrency Control) — readers never block writers and vice versa. Each transaction sees a snapshot of the database at its start time. This eliminates read-write contention at the cost of storage for multiple row versions and a vacuum process to reclaim dead tuples.</p>
+<h3>Predicate Pushdown & Join Optimization</h3>
+<p>Predicate pushdown moves filter conditions (WHERE clauses) as close to the data source as possible — filtering rows before joins rather than after. This reduces the intermediate result sets that joins must process. Cost-based join ordering (implemented in my OptiQuery project) selects the optimal join sequence by estimating intermediate result sizes using column cardinality statistics — critical for queries joining 5+ tables.</p>
+`
+  },
+  webadv:{
+    tag:'// ADVANCED WEB DEVELOPMENT',
+    title:'Advanced Web Dev Techniques',
+    sub:'Beyond useState and fetch — React Server Components, streaming SSR, edge computing, and modern full-stack patterns I write about.',
+    body:`
+<h3>React Server Components (RSC)</h3>
+<p>React Server Components run exclusively on the server and never ship their JavaScript to the client. Unlike traditional SSR where the server renders HTML and the client re-hydrates everything, RSC sends a serialized component tree that the client merges with existing state. This enables zero-bundle-cost data fetching, direct database access from components, and automatic code-splitting — fundamentally changing how we think about the client-server boundary.</p>
+<div class="highlight">The mental model shift: RSC lets you think of the server and client as parts of one React tree rather than two separate systems connected by APIs. Data flows down, not across the wire.</div>
+<h3>Streaming SSR & Suspense</h3>
+<p>Instead of waiting for the entire page to render before sending HTML, streaming SSR with <code>Suspense</code> lets Next.js send partial HTML as components resolve. The browser renders the shell immediately (critical for LCP), then progressively fills in suspended parts as data arrives. Server-Sent Events carry the HTML chunks, and React's selective hydration prioritizes user-interacted components first — making the page feel faster before it's fully loaded.</p>
+<h3>Edge Functions & Edge Runtime</h3>
+<p>Edge functions run at CDN edge nodes — milliseconds from users worldwide — rather than in a centralized region. They execute in a stripped V8 environment (no Node.js APIs, minimal cold start) and are perfect for auth checks, redirects, personalization, A/B testing, and geolocation. Vercel Edge Runtime and Cloudflare Workers serve responses in &lt;50ms globally by eliminating round-trips to origin servers.</p>
+<h3>React Server Actions</h3>
+<p>Server Actions are async functions marked with <code>'use server'</code> that run exclusively on the server but can be called directly from client components — no API route needed. They integrate with React's form actions for progressive enhancement (work without JavaScript), invalidate cache entries, and support optimistic updates. This closes the gap between server logic and UI interaction without the boilerplate of REST or GraphQL endpoints.</p>
+<h3>Incremental Static Regeneration (ISR)</h3>
+<p>ISR combines the speed of static pages with the freshness of server rendering. Pages are generated statically at build time, then revalidated in the background after a TTL expires. The stale page is served instantly while the fresh page is regenerated — no user waits. On-demand revalidation (via <code>revalidatePath</code>/<code>revalidateTag</code>) allows CMS webhook triggers to invalidate specific pages immediately.</p>
+<h3>State Management Beyond Redux</h3>
+<p>Modern state management has diverged: Zustand for lightweight global state (used in EchoPages), Jotai for atomic state, TanStack Query for server state with caching and synchronization, and Recoil for fine-grained atom-based reactivity. The key insight is separating concerns: server state (async, cached, eventually consistent) belongs in TanStack Query, while UI state belongs in component state or Zustand.</p>
+`
+  },
+  kafka:{
+    tag:'// EVENT-DRIVEN SYSTEMS',
+    title:'Event-Driven Architecture & Kafka',
+    sub:'How Apache Kafka enables building decoupled, fault-tolerant, and scalable event-driven systems at production scale.',
+    body:`
+<h3>What is Apache Kafka?</h3>
+<p>Apache Kafka is a distributed event streaming platform designed for high-throughput, fault-tolerant, and durable message passing. Unlike traditional message queues (RabbitMQ) where messages are deleted after consumption, Kafka retains messages on disk for a configurable retention period — enabling replay, multiple independent consumers, and time-travel debugging.</p>
+<h3>Topics, Partitions & Offsets</h3>
+<p>Kafka organizes data into topics — logical streams of records. Topics are split into partitions — ordered, immutable logs stored on disk. Each record has an offset (monotonically increasing ID within a partition). Consumers track their position using offsets, enabling independent consumption rates and exactly-once or at-least-once delivery semantics based on offset commit strategy.</p>
+<div class="highlight">The brilliance of Kafka's design: the log is the database. Every state can be reconstructed by replaying the event log — making Kafka the backbone of event sourcing and CQRS architectures.</div>
+<h3>Consumer Groups & Horizontal Scaling</h3>
+<p>Consumer groups allow multiple consumers to collaborate on processing a topic. Kafka assigns each partition to exactly one consumer in the group — enabling horizontal parallelism proportional to partition count. Adding consumers beyond the partition count yields no throughput benefit (some consumers sit idle). This model enables auto-scaling consumer fleets that process events in parallel without coordination overhead.</p>
+<h3>Exactly-Once Semantics</h3>
+<p>Kafka's idempotent producers (enabled by <code>enable.idempotence=true</code>) and transactional APIs enable exactly-once processing — no message is processed twice even in failure scenarios. The producer assigns a sequence number to each message; the broker deduplicates retries. Transactions span multiple topic-partitions atomically — a read-process-write cycle either fully commits or fully aborts, preventing partial updates.</p>
+<h3>Kafka in My Infrastructure Migration</h3>
+<p>In the Marathon Scorer project, Kafka serves as the central event bus: the submission service publishes a <code>submission.created</code> event, a Lambda function (AWS MSK trigger) consumes it, spins up an AWS Fargate scoring container, and publishes <code>submission.scored</code> upon completion. The Review API consumes this to trigger final review. The entire pipeline is stateless, event-driven, and scales to zero during off-peak hours — saving ~80% in infrastructure costs.</p>
+`
+  },
+  cn:{
+    tag:'// COMPUTER NETWORKS',
+    title:'Computer Networks Deep Dive',
+    sub:'From physical bits to application protocols — how the internet actually moves data across the globe.',
+    body:`
+<h3>The TCP/IP Stack</h3>
+<p>The internet protocol suite operates in layers: Link (Ethernet, WiFi), Internet (IP, ICMP), Transport (TCP, UDP), and Application (HTTP, DNS, TLS). Each layer adds headers, passes to the next, and strips headers on arrival. This separation of concerns allows IP routers to function without knowing about TCP, and HTTP servers to function without knowing about Ethernet frames — the foundational principle of network design.</p>
+<h3>TCP Internals: Reliability & Flow Control</h3>
+<p>TCP provides reliable, ordered delivery over unreliable IP. The three-way handshake (SYN → SYN-ACK → ACK) establishes connection state (sequence numbers, window sizes) before data exchange. Sliding window flow control prevents fast senders from overwhelming slow receivers. Congestion control (CUBIC, BBR) adjusts transmission rate based on network feedback — backing off on loss, increasing on acknowledgment. Understanding TCP is essential for diagnosing network latency issues.</p>
+<h3>HTTP/1.1 vs HTTP/2 vs HTTP/3</h3>
+<p>HTTP/1.1 uses one request per TCP connection (with pipelining, but head-of-line blocking is severe). HTTP/2 introduces binary framing and multiplexing — multiple streams share one connection, eliminating HOL blocking at the application layer but retaining TCP-level HOL blocking. HTTP/3 uses QUIC (built on UDP) — connection migration, 0-RTT handshakes, and stream-level loss recovery, making it ideal for mobile networks with packet loss.</p>
+<div class="highlight">The move from HTTP/2 to HTTP/3 is fundamentally about replacing TCP (which was designed for reliability, not speed) with QUIC — a purpose-built transport layer designed for the modern web.</div>
+<h3>DNS Resolution Deep Dive</h3>
+<p>A DNS lookup for <code>api.shivam.dev</code> walks the DNS hierarchy: Root nameservers (.) → TLD nameservers (.dev) → Authoritative nameservers (shivam.dev) → A record response. Recursive resolvers (like Google 8.8.8.8) cache results for TTL seconds, reducing round-trips. DNS-over-HTTPS (DoH) and DNS-over-TLS (DoT) encrypt DNS queries, preventing ISP surveillance and DNS hijacking.</p>
+<h3>WebSockets & Real-Time Communication</h3>
+<p>WebSockets begin as an HTTP/1.1 upgrade request, then switch protocols to a full-duplex binary channel. Unlike polling (repeated HTTP requests), WebSockets maintain a persistent connection with low overhead per message (~2 bytes overhead vs ~500 bytes for HTTP headers). Server-Sent Events (SSE) provide unidirectional streaming over HTTP without the upgrade complexity — ideal for live feeds, notifications, and dashboard streaming.</p>
+`
+  },
+  security:{
+    tag:'// BACKEND SECURITY',
+    title:'Backend Security & Auth Patterns',
+    sub:'JWT internals, OAuth2 flows, RBAC, attack mitigation — building systems that don\'t get pwned.',
+    body:`
+<h3>JWT Deep Dive</h3>
+<p>JSON Web Tokens consist of three base64url-encoded parts: header (algorithm + type), payload (claims), and signature. The signature is computed as <code>HMAC-SHA256(header.payload, secret)</code> or RS256 (RSA signature for public-key verification). JWTs are stateless — servers verify the signature without a database lookup, enabling horizontal scaling. The tradeoff: token revocation requires maintaining a denylist or using short expiry + refresh tokens.</p>
+<div class="highlight">The most common JWT vulnerability is not signature verification at all — it's accepting the "alg: none" header. Always validate the algorithm matches your expected value before signature verification.</div>
+<h3>OAuth2 & OIDC Flows</h3>
+<p>OAuth2 defines four flows for different client types. The Authorization Code Flow (with PKCE for SPAs) is the most secure: the client receives a code, exchanges it server-side for tokens, preventing token exposure in the URL. The Client Credentials Flow is for M2M authentication (used in my Topcoder API). OpenID Connect (OIDC) adds an <code>id_token</code> — a JWT containing user identity — on top of OAuth2's access tokens.</p>
+<h3>Role-Based Access Control (RBAC)</h3>
+<p>RBAC assigns permissions to roles rather than individual users. Users are assigned roles; roles have permissions. This decouples user management from permission management — adding a new capability means updating the role, not every user. In my Academic Hub Platform, strict RBAC routes Admins, Teachers, and Students to different dashboards with different capabilities enforced at the API middleware layer.</p>
+<h3>Rate Limiting & Arcjet</h3>
+<p>Rate limiting prevents abuse by capping requests per user/IP per time window. Token bucket algorithms allow burst traffic up to a limit then throttle; sliding window algorithms provide smoother limits. Arcjet provides composable security middleware for Node.js — rate limiting, bot detection, email validation, and PII detection in a few lines. It protects auth endpoints from credential stuffing and brute-force attacks.</p>
+<h3>Common Attack Vectors</h3>
+<p>SQL Injection: prevented by parameterized queries (Prisma ORM enforces this automatically). XSS: prevented by output encoding and strict Content-Security-Policy headers. CSRF: prevented by SameSite cookie attributes and CSRF tokens. SSRF: prevented by allowlisting outbound network destinations. Insecure Direct Object References: prevented by authorizing every request against the authenticated user's ownership — never trust client-supplied IDs without verification.</p>
+`
+  }
+};
+
+function openArticle(id){
+  const a = articles[id];
+  if(!a) return;
+  document.getElementById('modalTag').textContent = a.tag;
+  document.getElementById('modalTitle').textContent = a.title;
+  document.getElementById('modalSub').textContent = a.sub;
+  document.getElementById('modalBody').innerHTML = a.body;
+  document.getElementById('articleModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  document.getElementById('articleModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
